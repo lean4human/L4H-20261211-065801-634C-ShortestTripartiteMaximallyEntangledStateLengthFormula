@@ -24,6 +24,30 @@
           "value": "该猜想要求对每组三个均至少为三的局部维数，确定原作者所定义的最大纠缠类在张量积基下非零坐标数的精确最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimensions equal to three and unequal dimensions are included. Dimension two belongs to a different clause. Natural subtraction is ordinary subtraction in the given range.",
+        "correspondence": {
+          "conclusion": "Exact attainment of the proposed value and the universal lower bound together state that this value is the least length.",
+          "correspondence": "The formal class minimizes the four complex kernel dimensions across all tensors of the same shape. The natural-valued support count gives the number of nonzero coordinates.",
+          "definitions": "Equation One fixes the product coordinates. Definition Two dot One specifies simultaneous minima. Equation Two defines the shortest length, and the opening equations of Appendix A specify the kernel families.",
+          "hypotheses": "All three local dimensions are integers at least three. The target uses a fixed product basis and the complex field.",
+          "reviewer": "site-review-SllzRnAR6VzIbEMf_r8xTP6q9qtqx7uBy7RF9lOfNQM",
+          "scope": "The target covers the full third clause of the conjecture. The other two clauses and the subsequent suggested generalization beyond three factors have separate scopes.",
+          "source_statement": "The third clause of Conjecture Three dot Four on page eighteen of the first preprint proposes that the shortest length equals the sum of the three local dimensions less two."
+        },
+        "dependencies": "The target uses Mathlib finite sums, complex linear maps, kernel dimensions and support counts. The third contraction uses the summed index for its input component, consistent with the expansion in Appendix A.",
+        "domains": "The natural dimensions give three finite index sets. The inputs to the three factor maps live in their corresponding factors. The fourth map acts on full arrays of the same shape.",
+        "evidence": {
+          "audit_sha256": "4426355a37b4a31c270a8b812d5b1d23a55d6cc0603feddc6d829453484aa18b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8649a68d6914eb113bc9373f9f8731695c5b0a6eb3c5f5c0876c8e92bce562b7"
+        },
+        "nonvacuity": "The existence conjunct requires an actual class member of exactly the proposed length at every allowed triple. The full statement fails at an empty class.",
+        "preparer": "site-publication-1bc7d9a6ff41af2a0718d8259530465a16b1c997",
+        "reviewer": "site-review-SllzRnAR6VzIbEMf_r8xTP6q9qtqx7uBy7RF9lOfNQM",
+        "source_sha256": "525cd2b908ee8ae281c51f2e6a3a46ba2c341e6bc631ea42c9f53cd8174de6be",
+        "target_digest": "101fbd458b4770b18588897a509b5b7321f2171446dd0831a0684021b61dd25b"
+      },
       "source": {
         "authors": [
           "Roman V. Buniy",
@@ -36,7 +60,7 @@
         "revision": "1bc7d9a6ff41af2a0718d8259530465a16b1c997",
         "sha256": "525cd2b908ee8ae281c51f2e6a3a46ba2c341e6bc631ea42c9f53cd8174de6be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "101fbd458b4770b18588897a509b5b7321f2171446dd0831a0684021b61dd25b"
     }
   }

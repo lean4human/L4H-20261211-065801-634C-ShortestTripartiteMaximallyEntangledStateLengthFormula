@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a basis in each factor of $\\mathbb C^{d_1}\\otimes \\mathbb C^{d_2}\\otimes \\mathbb C^{d_3}$ and write $v_{ijk}$ for the resulting coordinates of a tensor $v$.",
+      "id": "tensor-coordinates",
+      "lean_fragment": "let State := (Fin d1 × Fin d2 × Fin d3) → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For fixed $v$, define three complex-linear maps on vectors in the respective factors by\n$$\n\\begin{aligned}\n(F_1(v)x)_{jk} &= \\sum_i v_{ijk} x_i,\\\\\n(F_2(v)y)_{ik} &= \\sum_j v_{ijk} y_j,\\\\\n(F_3(v)w)_{ij} &= \\sum_k v_{ijk} w_k .\n\\end{aligned}\n$$",
+      "id": "factor-contractions",
+      "lean_fragment": "let flat1 (v : State) : (Fin d1 → ℂ) →ₗ[ℂ] ((Fin d2 × Fin d3) → ℂ) :=\n      LinearMap.pi fun (jk : Fin d2 × Fin d3) =>\n        (Finset.univ : Finset (Fin d1)).sum fun i =>\n          v (i, jk.1, jk.2) •\n            (LinearMap.proj i : (Fin d1 → ℂ) →ₗ[ℂ] ℂ)\n    let flat2 (v : State) : (Fin d2 → ℂ) →ₗ[ℂ] ((Fin d1 × Fin d3) → ℂ) :=\n      LinearMap.pi fun (ik : Fin d1 × Fin d3) =>\n        (Finset.univ : Finset (Fin d2)).sum fun j =>\n          v (ik.1, j, ik.2) •\n            (LinearMap.proj j : (Fin d2 → ℂ) →ₗ[ℂ] ℂ)\n    let flat3 (v : State) : (Fin d3 → ℂ) →ₗ[ℂ] ((Fin d1 × Fin d2) → ℂ) :=\n      LinearMap.pi fun (ij : Fin d1 × Fin d2) =>\n        (Finset.univ : Finset (Fin d3)).sum fun k =>\n          v (ij.1, ij.2, k) •\n            (LinearMap.proj k : (Fin d3 → ℂ) →ₗ[ℂ] ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here and below each index ranges over the basis indices of its factor. For an array $z$ of the same dimensions as $v$, define the joint contraction $B(v)z=(B_1(v)z,B_2(v)z,B_3(v)z)$ by\n$$\n\\begin{aligned}\n(B_1(v)z)_{ii'} &= \\sum_{j,k} v_{ijk}z_{i'jk},\\\\\n(B_2(v)z)_{jj'} &= \\sum_{i,k} v_{ijk}z_{ij'k},\\\\\n(B_3(v)z)_{kk'} &= \\sum_{i,j} v_{ijk}z_{ijk'} .\n\\end{aligned}\n$$",
+      "id": "joint-contraction",
+      "lean_fragment": "let block1 (v : State) : State →ₗ[ℂ] ((Fin d1 × Fin d1) → ℂ) :=\n      LinearMap.pi fun (ab : Fin d1 × Fin d1) =>\n        (Finset.univ : Finset (Fin d2)).sum fun j =>\n          (Finset.univ : Finset (Fin d3)).sum fun k =>\n            v (ab.1, j, k) •\n              (LinearMap.proj (ab.2, j, k) : State →ₗ[ℂ] ℂ)\n    let block2 (v : State) : State →ₗ[ℂ] ((Fin d2 × Fin d2) → ℂ) :=\n      LinearMap.pi fun (ab : Fin d2 × Fin d2) =>\n        (Finset.univ : Finset (Fin d1)).sum fun i =>\n          (Finset.univ : Finset (Fin d3)).sum fun k =>\n            v (i, ab.1, k) •\n              (LinearMap.proj (i, ab.2, k) : State →ₗ[ℂ] ℂ)\n    let block3 (v : State) : State →ₗ[ℂ] ((Fin d3 × Fin d3) → ℂ) :=\n      LinearMap.pi fun (ab : Fin d3 × Fin d3) =>\n        (Finset.univ : Finset (Fin d1)).sum fun i =>\n          (Finset.univ : Finset (Fin d2)).sum fun j =>\n            v (i, j, ab.1) •\n              (LinearMap.proj (i, j, ab.2) : State →ₗ[ℂ] ℂ)\n    let joint (v : State) :\n        State →ₗ[ℂ] (((Fin d1 × Fin d1) → ℂ) ×\n          (((Fin d2 × Fin d2) → ℂ) × ((Fin d3 × Fin d3) → ℂ))) :=\n      (block1 v).prod ((block2 v).prod (block3 v))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the maximally entangled class $C_D$ consists of the tensors for which the four complex kernel dimensions of $F_1(v)$, $F_2(v)$, $F_3(v)$, and $B(v)$ simultaneously attain their respective minima over all tensors of dimensions $D$.",
+      "id": "simultaneous-minima",
+      "lean_fragment": "let n1 (v : State) : ℕ := Module.finrank ℂ (LinearMap.ker (flat1 v))\n    let n2 (v : State) : ℕ := Module.finrank ℂ (LinearMap.ker (flat2 v))\n    let n3 (v : State) : ℕ := Module.finrank ℂ (LinearMap.ker (flat3 v))\n    let n123 (v : State) : ℕ := Module.finrank ℂ (LinearMap.ker (joint v))\n    let InMEC (v : State) : Prop :=\n      ∀ w : State, n1 v ≤ n1 w ∧ n2 v ≤ n2 w ∧ n3 v ≤ n3 w ∧ n123 v ≤ n123 w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its length $L(v)$ is the number of nonzero coordinates in this product basis.",
+      "id": "coordinate-length",
+      "lean_fragment": "let coordSupport (v : State) : Finset (Fin d1 × Fin d2 × Fin d3) := by\n      classical\n      exact Finset.univ.filter (fun p => v p ≠ 0)\n    let length (v : State) : ℕ := (coordSupport v).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The third clause of the authors' conjecture asserts that for every triple of integers $d_1,d_2,d_3\\ge 3$,",
+      "id": "dimension-range",
+      "lean_fragment": "∀ (d1 d2 d3 : ℕ), 3 ≤ d1 → 3 ≤ d2 → 3 ≤ d3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such triple this asserts both that some member of $C_D$ has exactly that length",
+      "id": "attained-bound",
+      "lean_fragment": "(∃ u : State, InMEC u ∧ length u = d1 + d2 + d3 - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every member of $C_D$ has at least that length.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "(∀ v : State, InMEC v → d1 + d2 + d3 - 2 ≤ length v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1bc7d9a6ff41af2a0718d8259530465a16b1c997",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the proposed minimum length for three local dimensions each at least three, requiring a tensor that attains it and a lower bound for every member of the class.",
+      "credit": "Roman V. Buniy, Robert P. Feger and Thomas W. Kephart proposed the equality in the first preprint version. The Trureturing team formalized a counterexample to its lower bound. The related Lean4Human lower-bound refutation was submitted by loning.",
+      "motivation": "Finding the smallest support in a fixed product basis quantifies how compact a maximally entangled tensor can be for a given set of local dimensions.",
+      "statement": "Fix a basis in each factor of $\\mathbb C^{d_1}\\otimes \\mathbb C^{d_2}\\otimes \\mathbb C^{d_3}$ and write $v_{ijk}$ for the resulting coordinates of a tensor $v$. Its length $L(v)$ is the number of nonzero coordinates in this product basis.\n\nFor fixed $v$, define three complex-linear maps on vectors in the respective factors by\n$$\n\\begin{aligned}\n(F_1(v)x)_{jk} &= \\sum_i v_{ijk} x_i,\\\\\n(F_2(v)y)_{ik} &= \\sum_j v_{ijk} y_j,\\\\\n(F_3(v)w)_{ij} &= \\sum_k v_{ijk} w_k .\n\\end{aligned}\n$$\nHere and below each index ranges over the basis indices of its factor. For an array $z$ of the same dimensions as $v$, define the joint contraction $B(v)z=(B_1(v)z,B_2(v)z,B_3(v)z)$ by\n$$\n\\begin{aligned}\n(B_1(v)z)_{ii'} &= \\sum_{j,k} v_{ijk}z_{i'jk},\\\\\n(B_2(v)z)_{jj'} &= \\sum_{i,k} v_{ijk}z_{ij'k},\\\\\n(B_3(v)z)_{kk'} &= \\sum_{i,j} v_{ijk}z_{ijk'} .\n\\end{aligned}\n$$\nFor $D=(d_1,d_2,d_3)$, the maximally entangled class $C_D$ consists of the tensors for which the four complex kernel dimensions of $F_1(v)$, $F_2(v)$, $F_3(v)$, and $B(v)$ simultaneously attain their respective minima over all tensors of dimensions $D$. Write $L_D=\\min\\{L(v):v\\in C_D\\}$ for the shortest length in this class.\n\nThe third clause of the authors' conjecture asserts that for every triple of integers $d_1,d_2,d_3\\ge 3$,\n$$\nL_{(d_1,d_2,d_3)}=d_1+d_2+d_3-2.\n$$\nFor each such triple this asserts both that some member of $C_D$ has exactly that length and that every member of $C_D$ has at least that length.",
+      "title": "Shortest length of tripartite maximally entangled states in local dimensions at least three"
+    },
+    "zh": {
+      "contribution": "本目标形式化三个局部维数均至少为三时的完整最短长度猜想。对每组维数，既要求存在恰好达到猜想值的类成员，也要求类中每个成员的长度至少为该值。",
+      "credit": "Roman V. Buniy、Robert P. Feger 和 Thomas W. Kephart 在预印本第一版提出这一等式。Trureturing 团队形式化了违反其下界的反例。相关下界的 Lean4Human 否证由 loning 提交。",
+      "motivation": "对每组局部维数，在固定张量积基中求非零坐标数的最小值，可以衡量最大纠缠态能有多简洁。",
+      "statement": "在 $\\mathbb C^{d_1}\\otimes \\mathbb C^{d_2}\\otimes \\mathbb C^{d_3}$ 的每个因子中固定一组基，记张量 $v$ 在所得张量积基下的坐标为 $v_{ijk}$。其长度 $L(v)$ 是这组基下非零坐标的个数。\n\n对固定的 $v$，定义作用在相应因子向量上的三个复线性映射\n$$\n\\begin{aligned}\n(F_1(v)x)_{jk} &= \\sum_i v_{ijk} x_i,\\\\\n(F_2(v)y)_{ik} &= \\sum_j v_{ijk} y_j,\\\\\n(F_3(v)w)_{ij} &= \\sum_k v_{ijk} w_k .\n\\end{aligned}\n$$\n各指标均遍历其对应因子的基指标。对与 $v$ 同维的数组 $z$，联合缩并映射 $B(v)z=(B_1(v)z,B_2(v)z,B_3(v)z)$ 由下式给出。\n$$\n\\begin{aligned}\n(B_1(v)z)_{ii'} &= \\sum_{j,k} v_{ijk}z_{i'jk},\\\\\n(B_2(v)z)_{jj'} &= \\sum_{i,k} v_{ijk}z_{ij'k},\\\\\n(B_3(v)z)_{kk'} &= \\sum_{i,j} v_{ijk}z_{ijk'} .\n\\end{aligned}\n$$\n对维数组 $D=(d_1,d_2,d_3)$，张量 $v$ 属于最大纠缠类 $C_D$，当且仅当 $F_1(v)$、$F_2(v)$、$F_3(v)$ 和 $B(v)$ 的复核维数同时达到各自在维数为 $D$ 的所有张量中的最小值。记该类的最短长度为 $L_D=\\min\\{L(v):v\\in C_D\\}$。\n\n原作者的猜想第三款断言，对任意三个整数 $d_1,d_2,d_3\\ge 3$，都有\n$$\nL_{(d_1,d_2,d_3)}=d_1+d_2+d_3-2.\n$$\n也就是说，对每组这样的维数，$C_D$ 中存在一个长度恰好等于该值的成员，而且类中每个成员的长度都至少为该值。",
+      "title": "局部维数均至少为三时三部最大纠缠态的最短长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065801-634C-ShortestTripartiteMaximallyEntangledStateLengthFormula",
+  "review_scope": {
+    "boundary_cases": "Dimensions equal to three and unequal dimensions are included. Dimension two belongs to a different clause. Natural subtraction is ordinary subtraction in the given range.",
+    "correspondence": {
+      "conclusion": "Exact attainment of the proposed value and the universal lower bound together state that this value is the least length.",
+      "correspondence": "The formal class minimizes the four complex kernel dimensions across all tensors of the same shape. The natural-valued support count gives the number of nonzero coordinates.",
+      "definitions": "Equation One fixes the product coordinates. Definition Two dot One specifies simultaneous minima. Equation Two defines the shortest length, and the opening equations of Appendix A specify the kernel families.",
+      "hypotheses": "All three local dimensions are integers at least three. The target uses a fixed product basis and the complex field.",
+      "reviewer": "site-review-SllzRnAR6VzIbEMf_r8xTP6q9qtqx7uBy7RF9lOfNQM",
+      "scope": "The target covers the full third clause of the conjecture. The other two clauses and the subsequent suggested generalization beyond three factors have separate scopes.",
+      "source_statement": "The third clause of Conjecture Three dot Four on page eighteen of the first preprint proposes that the shortest length equals the sum of the three local dimensions less two."
+    },
+    "dependencies": "The target uses Mathlib finite sums, complex linear maps, kernel dimensions and support counts. The third contraction uses the summed index for its input component, consistent with the expansion in Appendix A.",
+    "domains": "The natural dimensions give three finite index sets. The inputs to the three factor maps live in their corresponding factors. The fourth map acts on full arrays of the same shape.",
+    "nonvacuity": "The existence conjunct requires an actual class member of exactly the proposed length at every allowed triple. The full statement fails at an empty class.",
+    "preparer": "site-publication-1bc7d9a6ff41af2a0718d8259530465a16b1c997",
+    "reviewer": "site-review-SllzRnAR6VzIbEMf_r8xTP6q9qtqx7uBy7RF9lOfNQM",
+    "source_sha256": "525cd2b908ee8ae281c51f2e6a3a46ba2c341e6bc631ea42c9f53cd8174de6be",
+    "target_digest": "101fbd458b4770b18588897a509b5b7321f2171446dd0831a0684021b61dd25b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roman V. Buniy",
+      "Robert P. Feger",
+      "Thomas W. Kephart"
+    ],
+    "locator": "Page eighteen, Section Three, subsection C, third clause of Conjecture Three dot Four. The definitions are on pages four, five, and nine and in the six contraction equations at the start of Appendix A on page twenty-six.",
+    "path": "README.md",
+    "prior_credit": "Buniy, Feger, and Kephart proposed the equality. The Trureturing team formalized the counterexample to its lower bound. The lower-bound refutation was submitted to Lean4Human by loning.",
+    "revision": "1bc7d9a6ff41af2a0718d8259530465a16b1c997",
+    "sha256": "525cd2b908ee8ae281c51f2e6a3a46ba2c341e6bc631ea42c9f53cd8174de6be"
+  },
+  "source_digest": "525cd2b908ee8ae281c51f2e6a3a46ba2c341e6bc631ea42c9f53cd8174de6be",
+  "sources": {
+    "README.md": {
+      "sha256": "525cd2b908ee8ae281c51f2e6a3a46ba2c341e6bc631ea42c9f53cd8174de6be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d1 d2 d3 : ℕ), 3 ≤ d1 → 3 ≤ d2 → 3 ≤ d3 →\n    let State := (Fin d1 × Fin d2 × Fin d3) → ℂ\n    let flat1 (v : State) : (Fin d1 → ℂ) →ₗ[ℂ] ((Fin d2 × Fin d3) → ℂ) :=\n      LinearMap.pi fun (jk : Fin d2 × Fin d3) =>\n        (Finset.univ : Finset (Fin d1)).sum fun i =>\n          v (i, jk.1, jk.2) •\n            (LinearMap.proj i : (Fin d1 → ℂ) →ₗ[ℂ] ℂ)\n    let flat2 (v : State) : (Fin d2 → ℂ) →ₗ[ℂ] ((Fin d1 × Fin d3) → ℂ) :=\n      LinearMap.pi fun (ik : Fin d1 × Fin d3) =>\n        (Finset.univ : Finset (Fin d2)).sum fun j =>\n          v (ik.1, j, ik.2) •\n            (LinearMap.proj j : (Fin d2 → ℂ) →ₗ[ℂ] ℂ)\n    let flat3 (v : State) : (Fin d3 → ℂ) →ₗ[ℂ] ((Fin d1 × Fin d2) → ℂ) :=\n      LinearMap.pi fun (ij : Fin d1 × Fin d2) =>\n        (Finset.univ : Finset (Fin d3)).sum fun k =>\n          v (ij.1, ij.2, k) •\n            (LinearMap.proj k : (Fin d3 → ℂ) →ₗ[ℂ] ℂ)\n    let block1 (v : State) : State →ₗ[ℂ] ((Fin d1 × Fin d1) → ℂ) :=\n      LinearMap.pi fun (ab : Fin d1 × Fin d1) =>\n        (Finset.univ : Finset (Fin d2)).sum fun j =>\n          (Finset.univ : Finset (Fin d3)).sum fun k =>\n            v (ab.1, j, k) •\n              (LinearMap.proj (ab.2, j, k) : State →ₗ[ℂ] ℂ)\n    let block2 (v : State) : State →ₗ[ℂ] ((Fin d2 × Fin d2) → ℂ) :=\n      LinearMap.pi fun (ab : Fin d2 × Fin d2) =>\n        (Finset.univ : Finset (Fin d1)).sum fun i =>\n          (Finset.univ : Finset (Fin d3)).sum fun k =>\n            v (i, ab.1, k) •\n              (LinearMap.proj (i, ab.2, k) : State →ₗ[ℂ] ℂ)\n    let block3 (v : State) : State →ₗ[ℂ] ((Fin d3 × Fin d3) → ℂ) :=\n      LinearMap.pi fun (ab : Fin d3 × Fin d3) =>\n        (Finset.univ : Finset (Fin d1)).sum fun i =>\n          (Finset.univ : Finset (Fin d2)).sum fun j =>\n            v (i, j, ab.1) •\n              (LinearMap.proj (i, j, ab.2) : State →ₗ[ℂ] ℂ)\n    let joint (v : State) :\n        State →ₗ[ℂ] (((Fin d1 × Fin d1) → ℂ) ×\n          (((Fin d2 × Fin d2) → ℂ) × ((Fin d3 × Fin d3) → ℂ))) :=\n      (block1 v).prod ((block2 v).prod (block3 v))\n    let n1 (v : State) : ℕ := Module.finrank ℂ (LinearMap.ker (flat1 v))\n    let n2 (v : State) : ℕ := Module.finrank ℂ (LinearMap.ker (flat2 v))\n    let n3 (v : State) : ℕ := Module.finrank ℂ (LinearMap.ker (flat3 v))\n    let n123 (v : State) : ℕ := Module.finrank ℂ (LinearMap.ker (joint v))\n    let InMEC (v : State) : Prop :=\n      ∀ w : State, n1 v ≤ n1 w ∧ n2 v ≤ n2 w ∧ n3 v ≤ n3 w ∧ n123 v ≤ n123 w\n    let coordSupport (v : State) : Finset (Fin d1 × Fin d2 × Fin d3) := by\n      classical\n      exact Finset.univ.filter (fun p => v p ≠ 0)\n    let length (v : State) : ℕ := (coordSupport v).card\n    (∃ u : State, InMEC u ∧ length u = d1 + d2 + d3 - 2) ∧\n      (∀ v : State, InMEC v → d1 + d2 + d3 - 2 ≤ length v)\n",
+    "state": "preparing",
+    "target_digest": "101fbd458b4770b18588897a509b5b7321f2171446dd0831a0684021b61dd25b"
+  },
+  "target_id": "proposition"
+}
