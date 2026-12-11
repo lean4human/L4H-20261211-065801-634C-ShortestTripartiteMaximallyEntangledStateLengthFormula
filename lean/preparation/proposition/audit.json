@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Unequal dimensions retain their own index ranges. A dimension of three is allowed in any slot.",
+      "clause": "tensor-coordinates",
+      "conclusion": "The coordinate space supplies all candidates, witnesses and comparators for the target.",
+      "definitions": "The chosen product basis identifies a tensor with a function assigning a complex number to each triple of indices.",
+      "dependencies": "The encoding uses finite indices and the complex scalar field from Mathlib.",
+      "hypotheses": "The bases are fixed for those dimensions and are shared by all tensors and maps in the statement.",
+      "nonvacuity": "The finite coordinate space always contains its zero array. Membership in the extremal class is a separate condition.",
+      "quantifiers": "For each permitted triple of dimensions, the coordinate indices range over one finite index set for each factor.",
+      "scope_and_credit": "The basis and coordinates come from equation one on page four of the preprint by Buniy, Feger and Kephart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same formulas apply when any dimension is three or when the factor dimensions are unequal.",
+      "clause": "factor-contractions",
+      "conclusion": "The kernels of the three maps supply the first three invariants used in class membership.",
+      "definitions": "The maps sum the matching input projections with the tensor coefficients as weights.",
+      "dependencies": "The target uses Mathlib linear maps, coordinate projections and finite sums.",
+      "hypotheses": "The three sums use the dimensions of their respective factors and ordinary complex multiplication.",
+      "nonvacuity": "The maps are defined for every tensor, and their kernels have finite dimension even when a contraction vanishes.",
+      "quantifiers": "At each fixed tensor each map takes every vector of its own factor as input and leaves the other two indices free.",
+      "scope_and_credit": "The first three equations in Appendix A give the kernels. The third input component follows the summed index, as confirmed by the expanded right side and the other two equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Free index pairs include coinciding indices. Unequal dimensions give separate square coordinate sets for the blocks.",
+      "clause": "joint-contraction",
+      "conclusion": "The product map has the common kernel of all three blocks. This kernel provides one invariant.",
+      "definitions": "Each block contracts the other two factors, and the three outputs are combined into one product map.",
+      "dependencies": "The construction uses Mathlib coordinate projections, finite sums and the product of linear maps.",
+      "hypotheses": "The terms use the complex field and the actual index ranges for the given dimensions.",
+      "nonvacuity": "The equations define a joint map for every tensor, and its kernel contains the zero input array.",
+      "quantifiers": "At each fixed tensor the joint map takes any array of the same shape. Each block has two free indices in the same factor.",
+      "scope_and_credit": "Appendix A equations four through six describe the three families, and the next paragraph assigns one dimension to their common kernel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least kernel dimensions may be positive. Their values are determined by the domain and are not assumed.",
+      "clause": "simultaneous-minima",
+      "conclusion": "The predicate expresses simultaneous attainment of the individual minima, exactly the class membership in the source.",
+      "definitions": "Each invariant is a complex kernel dimension. The comparisons say that it is at most the corresponding value for every tensor.",
+      "dependencies": "The dimensions use Mathlib finite dimension over the complex field and the kernels of the defined contraction maps.",
+      "hypotheses": "The same candidate minimizes all four invariants separately over the whole tensor space.",
+      "nonvacuity": "Separate minima do not ensure a common minimizer. The existence conjunct requires one of the specified length.",
+      "quantifiers": "Each candidate is compared with every tensor in the same dimensions using all four invariants.",
+      "scope_and_credit": "Definition Two dot One on page five defines simultaneous minimum invariants, and Appendix A identifies their four tripartite instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero tensor has empty support, while a tensor with every coefficient nonzero has full support.",
+      "clause": "coordinate-length",
+      "conclusion": "The same support count measures the witness and every class member in the lower bound.",
+      "definitions": "The length is the cardinality of the set of coordinates at which the tensor is nonzero.",
+      "dependencies": "Mathlib finite sets supply the full coordinate set, the nonzero filter and cardinality.",
+      "hypotheses": "The count uses the fixed tensor product basis used for the contractions.",
+      "nonvacuity": "The finite index set gives a defined length for every array. Class membership remains a separate condition.",
+      "quantifiers": "For each tensor the count ranges over every triple of basis indices and counts each qualifying triple once.",
+      "scope_and_credit": "The text before equation two on page nine defines this count and then minimizes it over the class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension three is included in each slot. The two clauses involving a two-dimensional factor are separate.",
+      "clause": "dimension-range",
+      "conclusion": "The proposed equality is asserted for the whole range, including unsorted and unequal dimension triples.",
+      "definitions": "The integer domain in the prose and the formal natural domain agree for dimensions at least three.",
+      "dependencies": "The sum exceeds two in the stated range, so natural subtraction agrees with the arithmetic in the source.",
+      "hypotheses": "Each dimension is subject to its own lower bound of three, as required by the source minimum-dimension condition.",
+      "nonvacuity": "The bounds admit many triples, including three, three and seven from the established counterexample.",
+      "quantifiers": "Universal quantification covers all ordered triples of natural dimensions satisfying the three bounds.",
+      "scope_and_credit": "This dimension condition is the explicit range of the third clause of Conjecture Three dot Four on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty class at any eligible triple makes this conjunct false, since the proposed minimum would then have no attaining member.",
+      "clause": "attained-bound",
+      "conclusion": "The existential conjunct supplies a class member of exactly the proposed length.",
+      "definitions": "The witness simultaneously minimizes the four dimensions and has length equal to the sum of the local dimensions less two.",
+      "dependencies": "The witness uses the same class definition and support count as the universal conjunct.",
+      "hypotheses": "The dimension bounds apply before choosing the witness. The target makes no prior requirement of class nonemptiness.",
+      "nonvacuity": "The explicit witness requirement ensures that the full conjecture cannot hold vacuously at an empty class.",
+      "quantifiers": "For each eligible triple there must exist a tensor in the coordinate space for that particular triple.",
+      "scope_and_credit": "This is attainment for the equality on page eighteen, using the minimum defined at equation two on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality permits equality and applies to unequal dimensions and to dimensions equal to three.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The proposed minimum is at most every class member’s length. Together with exact attainment it is the least length.",
+      "definitions": "The class uses simultaneous minimality and length counts the nonzero coordinates in the fixed basis.",
+      "dependencies": "The known Trureturing refutation applies to the projected lower bound with the same four kernels and support count.",
+      "hypotheses": "The comparison assumes the three dimension bounds and membership in the appropriate class.",
+      "nonvacuity": "This conjunct would hold at an empty class. The separate attainment clause excludes that case for the full target.",
+      "quantifiers": "For each eligible triple every member of the corresponding maximally entangled class must satisfy the lower bound.",
+      "scope_and_credit": "The authors propose the equality. The Trureturing team formalized a refutation of its lower-bound consequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8649a68d6914eb113bc9373f9f8731695c5b0a6eb3c5f5c0876c8e92bce562b7",
+  "repository": "lean4human/L4H-20261211-065801-634C-ShortestTripartiteMaximallyEntangledStateLengthFormula",
+  "reviewer_operation": "site-review-SllzRnAR6VzIbEMf_r8xTP6q9qtqx7uBy7RF9lOfNQM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third clause after Table Twelve asserts an exact minimum for each triple with local dimensions at least three. The other two clauses concern a dimension of two, and the next paragraph suggests a separate generalization to more factors. The target defines the exact tensor space, four invariant dimensions, class membership and support length. Its two final conjuncts express exact attainment and the lower bound for all members, preserving the whole requested equality.",
+  "source_digest": "525cd2b908ee8ae281c51f2e6a3a46ba2c341e6bc631ea42c9f53cd8174de6be",
+  "target_id": "proposition"
+}
