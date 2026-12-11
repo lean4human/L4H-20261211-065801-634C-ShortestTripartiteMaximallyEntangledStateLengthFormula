@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065801-634C-ShortestTripartiteMaximallyEntangledStateLengthFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a basis in each factor of $\\mathbb C^{d_1}\\otimes \\mathbb C^{d_2}\\otimes \\mathbb C^{d_3}$ and write $v_{ijk}$ for the resulting coordinates of a tensor $v$. Its length $L(v)$ is the number of nonzero coordinates in this product basis.\n\nFor fixed $v$, define three complex-linear maps on vectors in the respective factors by\n$$\n\\begin{aligned}\n(F_1(v)x)_{jk} &= \\sum_i v_{ijk} x_i,\\\\\n(F_2(v)y)_{ik} &= \\sum_j v_{ijk} y_j,\\\\\n(F_3(v)w)_{ij} &= \\sum_k v_{ijk} w_k .\n\\end{aligned}\n$$\nHere and below each index ranges over the basis indices of its factor. For an array $z$ of the same dimensions as $v$, define the joint contraction $B(v)z=(B_1(v)z,B_2(v)z,B_3(v)z)$ by\n$$\n\\begin{aligned}\n(B_1(v)z)_{ii'} &= \\sum_{j,k} v_{ijk}z_{i'jk},\\\\\n(B_2(v)z)_{jj'} &= \\sum_{i,k} v_{ijk}z_{ij'k},\\\\\n(B_3(v)z)_{kk'} &= \\sum_{i,j} v_{ijk}z_{ijk'} .\n\\end{aligned}\n$$\nFor $D=(d_1,d_2,d_3)$, the maximally entangled class $C_D$ consists of the tensors for which the four complex kernel dimensions of $F_1(v)$, $F_2(v)$, $F_3(v)$, and $B(v)$ simultaneously attain their respective minima over all tensors of dimensions $D$. Write $L_D=\\min\\{L(v):v\\in C_D\\}$ for the shortest length in this class.\n\nThe third clause of the authors' conjecture asserts that for every triple of integers $d_1,d_2,d_3\\ge 3$,\n$$\nL_{(d_1,d_2,d_3)}=d_1+d_2+d_3-2.\n$$\nFor each such triple this asserts both that some member of $C_D$ has exactly that length and that every member of $C_D$ has at least that length.",
+          "title": "Shortest length of tripartite maximally entangled states in local dimensions at least three",
+          "value": "The conjecture asks for the exact minimum number of nonzero product-basis coefficients in the authors' maximally entangled class for each triple of local dimensions at least three."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb C^{d_1}\\otimes \\mathbb C^{d_2}\\otimes \\mathbb C^{d_3}$ 的每个因子中固定一组基，记张量 $v$ 在所得张量积基下的坐标为 $v_{ijk}$。其长度 $L(v)$ 是这组基下非零坐标的个数。\n\n对固定的 $v$，定义作用在相应因子向量上的三个复线性映射\n$$\n\\begin{aligned}\n(F_1(v)x)_{jk} &= \\sum_i v_{ijk} x_i,\\\\\n(F_2(v)y)_{ik} &= \\sum_j v_{ijk} y_j,\\\\\n(F_3(v)w)_{ij} &= \\sum_k v_{ijk} w_k .\n\\end{aligned}\n$$\n各指标均遍历其对应因子的基指标。对与 $v$ 同维的数组 $z$，联合缩并映射 $B(v)z=(B_1(v)z,B_2(v)z,B_3(v)z)$ 由下式给出。\n$$\n\\begin{aligned}\n(B_1(v)z)_{ii'} &= \\sum_{j,k} v_{ijk}z_{i'jk},\\\\\n(B_2(v)z)_{jj'} &= \\sum_{i,k} v_{ijk}z_{ij'k},\\\\\n(B_3(v)z)_{kk'} &= \\sum_{i,j} v_{ijk}z_{ijk'} .\n\\end{aligned}\n$$\n对维数组 $D=(d_1,d_2,d_3)$，张量 $v$ 属于最大纠缠类 $C_D$，当且仅当 $F_1(v)$、$F_2(v)$、$F_3(v)$ 和 $B(v)$ 的复核维数同时达到各自在维数为 $D$ 的所有张量中的最小值。记该类的最短长度为 $L_D=\\min\\{L(v):v\\in C_D\\}$。\n\n原作者的猜想第三款断言，对任意三个整数 $d_1,d_2,d_3\\ge 3$，都有\n$$\nL_{(d_1,d_2,d_3)}=d_1+d_2+d_3-2.\n$$\n也就是说，对每组这样的维数，$C_D$ 中存在一个长度恰好等于该值的成员，而且类中每个成员的长度都至少为该值。",
+          "title": "局部维数均至少为三时三部最大纠缠态的最短长度",
+          "value": "该猜想要求对每组三个均至少为三的局部维数，确定原作者所定义的最大纠缠类在张量积基下非零坐标数的精确最小值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roman V. Buniy",
+          "Robert P. Feger",
+          "Thomas W. Kephart"
+        ],
+        "locator": "Page eighteen, Section Three, subsection C, third clause of Conjecture Three dot Four. The definitions are on pages four, five, and nine and in the six contraction equations at the start of Appendix A on page twenty-six.",
+        "path": "README.md",
+        "prior_credit": "Buniy, Feger, and Kephart proposed the equality. The Trureturing team formalized the counterexample to its lower bound. The lower-bound refutation was submitted to Lean4Human by loning.",
+        "revision": "1bc7d9a6ff41af2a0718d8259530465a16b1c997",
+        "sha256": "525cd2b908ee8ae281c51f2e6a3a46ba2c341e6bc631ea42c9f53cd8174de6be"
+      },
+      "state": "preparing",
+      "target_digest": "101fbd458b4770b18588897a509b5b7321f2171446dd0831a0684021b61dd25b"
+    }
+  }
 }
